@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3623206989817075721}
   - component: {fileID: 5018590198796724412}
   m_Layer: 0
-  m_Name: pixil-frame-0_2_0
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -273,6 +273,7 @@ GameObject:
   - component: {fileID: 8628977520996224521}
   - component: {fileID: -8906393314058407672}
   - component: {fileID: 4005073681442520709}
+  - component: {fileID: 1303316144299892197}
   m_Layer: 0
   m_Name: player
   m_TagString: Untagged
@@ -402,3 +403,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 10
+--- !u!114 &1303316144299892197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5944379201357282539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71505368301e4919816e4faeaf2b8aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player1
+  spriteRenderer: {fileID: 5018590198796724412}
+  rigidBody: {fileID: 8628977520996224521}
+  bounceForce: 6
+  rigidbody2D: {fileID: 0}
