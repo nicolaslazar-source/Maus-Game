@@ -13,7 +13,25 @@ public class Player1 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        halfHeight = spriteRenderer.bounds.extents.y;
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        if (rigidBody == null)
+        {
+            rigidBody = GetComponent<Rigidbody2D>();
+        }
+
+        if (spriteRenderer != null)
+        {
+            halfHeight = spriteRenderer.bounds.extents.y;
+        }
+
+        if (rigidBody == null)
+        {
+            Debug.LogError("PlayerCollisions: Rigidbody2D reference is missing.", this);
+        }
     }
 
    private void OnCollisionEnter2D(Collision2D other)
@@ -26,6 +44,18 @@ public class Player1 : MonoBehaviour
 
     private void CollideWithEnemy(Collision2D other)
     {
+        Enemy enemy = other.gameObject.GetComponentInParent<Enemy>();
+        if (enemy == null)
+        {
+            Debug.LogError("Player collision: the Enemy component is missing from the enemy object or its parents.", other.gameObject);
+            return;
+        }
+
+        if (rigidBody == null)
+        {
+            return;
+        }
+
         if (Physics2D.Raycast(transform.position, Vector2.down, halfHeight + 0.1f, LayerMask.GetMask("Enemy")))
         {
             Vector2 linearVelocity = rigidBody.linearVelocity;
@@ -38,11 +68,11 @@ public class Player1 : MonoBehaviour
                 force *= bounceForceMultiplier;
             }
             rigidBody.AddForce(Vector2.up * force, ForceMode2D.Impulse);
-            Destroy(other.gameObject);
+            enemy.Die();
         }
         else
         {
-            
+            enemy.HitPlayer(transform);
         }
     }
 }

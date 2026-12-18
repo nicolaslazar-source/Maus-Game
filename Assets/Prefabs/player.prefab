@@ -418,4 +418,4 @@ MonoBehaviour:
   spriteRenderer: {fileID: 5018590198796724412}
   rigidBody: {fileID: 8628977520996224521}
   bounceForce: 6
-  rigidbody2D: {fileID: 0}
+  bounceForceMultiplier: 1.3

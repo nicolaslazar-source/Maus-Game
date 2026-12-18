@@ -14,6 +14,7 @@ public class EnemyMovement : MonoBehaviour
    private float halfHeight;
    private Vector2 movement;
    private bool isGrounded;
+   private float movementDelay;
    
    private void Start()
     {
@@ -25,6 +26,11 @@ public class EnemyMovement : MonoBehaviour
     // Update is called once per frame
     private void FixedUpdate()
     {
+        if (movementDelay > 0)
+        {
+           movementDelay -= Time.fixedDeltaTime;
+           return;
+        }
         movement.x = speed * currentDirection;
         movement.y = rigidBody.linearVelocity.y;
         rigidBody.linearVelocity = movement;
@@ -46,6 +52,15 @@ public class EnemyMovement : MonoBehaviour
     private void OnCollisionExit2D(Collision2D other)
     {
         isGrounded = false;
+    }
+
+    public void KnockbackEnemy(Vector2 knockbackForce, int direction, float delay)
+    {
+        movementDelay = delay;
+        knockbackForce.x *= direction;
+        rigidBody.linearVelocity = Vector2.zero;
+        rigidBody.angularVelocity = 0f;
+        rigidBody.AddForce(knockbackForce, ForceMode2D.Impulse);
     }
 
     private void SetDirectiontion()

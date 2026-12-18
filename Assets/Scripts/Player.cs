@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
 
@@ -36,6 +38,14 @@ private bool isFacingRight = true;
         }
 
         Flip();
+    }
+
+    public void KnockbackPlayer(Vector2 knockbackForce, int direction)
+    {
+        knockbackForce.x *= direction;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.AddForce(knockbackForce, ForceMode2D.Impulse);
     }
 
     void FixedUpdate()
